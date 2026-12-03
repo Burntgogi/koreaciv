@@ -2,7 +2,7 @@
 // 먹판: 한지 위 호분 뭍, 네 단 수묵 음영, 연안 쪽빛 바림, 물결. 채색판: 토지피복 석채, 무늬, 칸 금.
 // 선(산줄기·물줄기·해안·경계)은 조각에 굽지 않고 매 프레임 벡터로 긋는다 (lines.js).
 
-import { EDGE_CORNERS } from '../hex.js';
+import { EDGE_CORNERS } from '../../../js/hex.js';
 
 export const INK = [29, 26, 22], JU = [184, 50, 31], JJOK = [38, 70, 95], PAPER = [239, 230, 210], BAEK = [251, 246, 232];
 const FOREIGN = [226, 217, 196];

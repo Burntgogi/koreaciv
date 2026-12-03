@@ -2,7 +2,7 @@
 // 해시 열쇠는 기존판(site/js/main.js)과 같다: v=x,y,scale · lens · city|state|item|route|report · ly · hide (+ 옛 off/on 읽기).
 
 import { loadCore, loadLayers, lensValues } from './adapter.js';
-import { Grid } from './hex.js';
+import { Grid } from '../../js/hex.js';
 import { Camera } from './camera.js';
 import { Plate } from './map/plates.js';
 import { Land, smooth, css, INK, JU, BAEK, PAPER } from './map/land.js';

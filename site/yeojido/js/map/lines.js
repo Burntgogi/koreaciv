@@ -1,7 +1,7 @@
 // 선 — 산줄기·물줄기·해안·경계·휴전선. 조각에 굽지 않고 매 프레임 벡터로 그어 어느 배율에서나 또렷하다.
 // 산줄기는 ridges.json 의 꼭짓점을 그대로 잇는다(검사한 선 = 그리는 선). 굵기는 표고를 따라 변한다: 봉우리에서 굵고 고개에서 가늘다.
 
-import { EDGE_CORNERS } from '../hex.js';
+import { EDGE_CORNERS } from '../../../js/hex.js';
 import { INK, JU, JJOK, BAEK, css, smooth } from './land.js';
 
 const lerp = (a, b, t) => a + (b - a) * t;
