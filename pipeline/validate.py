@@ -6,12 +6,13 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+os.environ.setdefault("KOREACIV_PROFILE", "public")
 
 from pyproj import Transformer  # noqa: E402
 
 from lib import jumin, popstats  # noqa: E402
 from lib import profile as PRF  # noqa: E402
-from lib.common import SITE_DATA, build, load_json, site  # noqa: F401  # noqa: E402
+from lib.common import SITE_DATA, build, load_json, profile_cache, site  # noqa: F401  # noqa: E402
 from lib.hexgrid import Grid  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -86,8 +87,8 @@ def main():
     lenses_site = lenses
     if lenses.get("phase") == "6":
         # 6단계: 렌즈 막대에서 뺀 렌즈 12개는 사이트에 시군구 값만 남는다. 앞 단계 검사(칸 값 범위·덮은 비율 등)는
-        # 사이트에 남은 렌즈는 사이트 값으로, 뺀 렌즈는 빌드 사본(data/build/lenses_pre6.json, 5e 결과)의 값으로 그대로 돌린다.
-        snap = load_json(build("lenses_pre6.json"))
+        # 사이트에 남은 렌즈는 사이트 값으로, 뺀 렌즈는 같은 판의 5e 빌드 사본으로 검증한다.
+        snap = load_json(profile_cache("lenses_pre6.json"))
         gone = [l_ for l_ in snap["lenses"] if l_["id"] in lenses["retired"]]
         lenses = {**lenses, "lenses": lenses["lenses"] + gone}
     wlog = load_json(build("world_log.json"))
@@ -1025,7 +1026,7 @@ def validate_landcover(world, lenses):
     land = np.array([o >= 0 for o in owner])
     lc = world["cover_share"]["land_cells"]
     codes = [c["code"] for c in world["counties"]]
-    tz = np.load(build("terrain_cache.npz"))
+    tz = np.load(profile_cache("terrain_cache.npz"))
     skeys = [str(k) for k in tz["share_keys"]]
     cs_ex = tz["cover_share"]
     q = skeys.index
@@ -1151,7 +1152,7 @@ def validate_landcover(world, lenses):
     by_id = {l_["id"]: l_ for l_ in lenses["lenses"]}
     if lenses.get("phase") == "6":
         # 렌즈 막대에서 뺀 렌즈(밭·침엽수림 비중)는 빌드 사본(5e 결과)의 칸 값으로 본다
-        for l_ in load_json(build("lenses_pre6.json"))["lenses"]:
+        for l_ in load_json(profile_cache("lenses_pre6.json"))["lenses"]:
             if l_["id"] in (lenses.get("retired") or {}) and l_["id"] not in by_id:
                 by_id[l_["id"]] = l_
     out, badl = [], []
@@ -1595,7 +1596,7 @@ def validate_6(world, cities, states, nation, lenses):
     grp = {g["id"]: [l_["id"] for l_ in lenses["lenses"] if l_["group"] == g["id"]] for g in lenses["groups"]}
     same_tbl = grp == SPEC6_GROUPS
     rv = {it["id"]: it for it in lenses["retired_values"]["items"]}
-    snap = {l_["id"]: l_ for l_ in load_json(build("lenses_pre6.json"))["lenses"]}
+    snap = {l_["id"]: l_ for l_ in load_json(profile_cache("lenses_pre6.json"))["lenses"]}
     kept = []
     bad = []
     for lid in SPEC6_RETIRED:
@@ -2386,7 +2387,9 @@ def validate_profile(world, cities, states, nation, lenses):
     for e in P.get("excluded") or []:
         if not e.get("what") or not e.get("why") or not e.get("sources"):
             bad.append(f"profile.excluded {e.get('id')}: 무엇·까닭·출처 key 가 비었음")
-    nt = open(os.path.join(ROOT, "NOTICE.md"), encoding="utf-8").read() if os.path.exists(os.path.join(ROOT, "NOTICE.md")) else ""
+    from lib import notice as NT
+
+    nt = NT.read_notice() if NT.NOTICE.is_file() else ""
     if f"## 이 판: {P.get('name')} (`{P.get('profile')}`)" not in nt:
         bad.append("NOTICE.md 에 판 머리가 없음")
     check("X1. 판 기록: sources.json profile = world.json build_profile = 렌즈 removed, 뺀 묶음 = lib/profile.py EXCLUDE (무엇·까닭·출처), NOTICE.md 머리",
@@ -2411,20 +2414,20 @@ def validate_profile(world, cities, states, nation, lenses):
                 hits.append(f"{fn}{path}={v[:60]}")
     if hits:
         bad.append(f"쓰지 않는 출처 key {hits[:4]}")
-    other = os.path.join(ROOT, "data", "build", "site_data_full", "world.json") if PUBLIC else None
-    same_txt = "다른 판 사본 없음 (전체판 검증은 공개판 사본을 두지 않는다)"
-    if other and os.path.exists(other):
-        W2 = load_json(other)
+    other = PRF.site_directory(ROOT, "full") / "data"
+    same_txt = "비교할 전체판 자료 없음"
+    if PUBLIC and (other / "world.json").is_file() and (other / "infrastructure.json").is_file():
+        W2 = load_json(other / "world.json")
         diff = [k for k in ("cover", "cover_share", "cover_src", "crop_kind", "forest_kind", "cover_meta") if W2.get(k) != world.get(k)]
         diff += [f"tables.cover" for _ in [0] if W2["tables"].get("cover") != world["tables"].get("cover")]
         if diff:
             bad.append(f"전체판 사본과 피복 기록이 다름: {diff}")
-        I2 = load_json(os.path.join(ROOT, "data", "build", "site_data_full", "infrastructure.json"))
+        I2 = load_json(other / "infrastructure.json")
         a1 = [i for i in files["infrastructure.json"]["items"] if i["kind"] == "airport"]
         a2 = [i for i in I2["items"] if i["kind"] == "airport"]
         if [(i["name"], i["lon"], i["lat"], i["cell"]) for i in a1] != [(i["name"], i["lon"], i["lat"], i["cell"]) for i in a2]:
             bad.append("전체판 사본과 공항 위치가 다름")
-        same_txt = "전체판 사본(data/build/site_data_full)과 피복 기록·공항 위치가 " + ("같음" if not diff else "다름")
+        same_txt = "전체판(site-internal/data)과 피복 기록·공항 위치를 대조함"
     n_src = {}
     for v in cs["src"]:
         n_src[cs["kinds"][v] if v is not None else None] = n_src.get(cs["kinds"][v] if v is not None else None, 0) + 1

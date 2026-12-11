@@ -18,6 +18,8 @@ import re
 import sys
 from urllib.parse import parse_qsl
 
+from lib import profile as PRF
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 CONTENT = os.path.join(ROOT, "site", "edu", "content.json")
@@ -437,7 +439,7 @@ def validate(content, D):
 
 
 def main(argv):
-    data_dir = os.path.join(ROOT, "site", "data")
+    data_dir = PRF.site_directory(ROOT, PRF.active(default="public")) / "data"
     strict = "--strict" in argv
     quiet = "--quiet" in argv
     for i, a in enumerate(argv):

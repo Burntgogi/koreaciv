@@ -2,7 +2,7 @@
 
 중간 산출물 data/build/world_samples.npz : 칸 × 표본점 37개가 떨어진 행정동 번호 (렌즈·집계가 다시 쓴다)
            data/build/dongs.json        : 행정동 목록 (코드, 시군구, 이름, 넓이, 대표점)
-           data/build/terrain_cache.npz : 칸별 피복 비율(cover_share)·칸에 나눈 도엽 면적·도엽×칸 무게, 피복 출처, 갯벌 비율 (렌즈·검증이 다시 쓴다)
+           data/build/profiles/<판>/terrain_cache.npz : 칸별 피복 비율(cover_share)·칸에 나눈 도엽 면적·도엽×칸 무게, 피복 출처, 갯벌 비율
            data/build/landcover_compare.json: 칸 비율 vs 국가 토지피복 통계 (전국·시군구)
            data/build/land_baseline.json: 5b 지형 보강 전 육지 칸·소유 시군구 (지형 보강이 이것을 바꾸지 않았는지 검사)
 
@@ -29,7 +29,7 @@ from shapely.geometry import box, shape
 from lib import cover_sheets as CS
 from lib import profile as PRF
 from lib import terrain as TR
-from lib.common import build, load_json, raw, rnd, save_json, site
+from lib.common import ROOT, build, load_json, profile_cache, raw, rnd, save_json, site
 from lib.hexgrid import Grid
 
 R_M = 2800.0           # 헥스 외접원 반지름 (m)
@@ -403,8 +403,11 @@ def main():
     # ---------------- 5b: 지형 보강 전 육지 칸·소유 시군구 대조 ----------------
     # 지형 보강은 칸의 피복·물 속성만 바꾼다. 보강 전 world.json(처음 한 번 스냅샷)과 육지 칸·소유 시도·시군구가 같아야 한다.
     base_path = build("land_baseline.json")
-    if not os.path.exists(base_path) and os.path.exists(site("world.json")):
-        old = load_json(site("world.json"))
+    baseline_world = site("world.json")
+    if not os.path.exists(baseline_world):
+        baseline_world = PRF.site_directory(ROOT, "public") / "data" / "world.json"
+    if not os.path.exists(base_path) and os.path.exists(baseline_world):
+        old = load_json(baseline_world)
         save_json(base_path, {"made_from": "5b 지형 보강 전 site/data/world.json (" + str(old.get("version")) + ")",
                               "grid": old["grid"], "hex_km2": old["hex_km2"],
                               "counties": [c["code"] for c in old["counties"]],
@@ -921,7 +924,7 @@ def main():
              f"0 m 이상 표본이 없는 육지 {int(nos.sum())}칸(작은 섬, 39°N 북쪽 북한 땅)은 표고 '자료 없음', 기복은 평지로 둔다."),
         ],
     }
-    # 칸별 피복 비율: 육지 칸(owner >= 0)만 칸 번호 오름차순으로, 정수 % (정확한 값은 data/build/terrain_cache.npz)
+    # 칸별 피복 비율: 육지 칸(owner >= 0)만 칸 번호 오름차순으로, 정수 % (정확한 값은 판별 terrain_cache.npz)
     cs_pct = {key: [None if np.isnan(cover_share[i, k]) else int(round(100 * cover_share[i, k])) for i in land_idx]
               for k, key in enumerate(SK)}
     ck_cells = sorted(crop_kind)
@@ -982,7 +985,7 @@ def main():
     # 중간 산출물
     np.savez_compressed(build("world_samples.npz"), samp=samp, owner=owner, county=county,
                         centers=centers, offs=offs)
-    np.savez_compressed(build("terrain_cache.npz"), profile=np.array(PRF.PROFILE), cover_keys=np.array(TR.COVER_KEYS), share_keys=np.array(SK),
+    np.savez_compressed(profile_cache("terrain_cache.npz"), profile=np.array(PRF.PROFILE), cover_keys=np.array(TR.COVER_KEYS), share_keys=np.array(SK),
                         leaf_keys=np.array(CS.LEAVES), cover_share=cover_share, alloc=alloc, esa_cnt=esa_cnt,
                         sheet_codes=np.array(sh_codes), alloc_sheet=a_si, alloc_cell=a_ci, alloc_w=a_w, alloc_mode=a_mode,
                         cover_src=cover_src, cover_id=cover_id, land=land, land_frac=land_frac, hex_km2=hex_km2,

@@ -3,7 +3,7 @@
 두 번째 디자인 시안이다. 제품 재작성이 아니라, 디자인을 판단할 수 있을 만큼만 움직이는 시제품이다.
 위치 `design2/` · 자료는 `design2/data/*.json` (2026-11-27 에 `site/data` 를 복사한 스냅숏, version `phase5c-20261001`) 만 읽는다. `site/`, `pipeline/`, `data/` 는 건드리지 않았다.
 
-실행: `cd design2 && python -m http.server 8732` → `http://localhost:8732/`
+실행: `python -m http.server 8732 --bind 127.0.0.1 --directory design2` → `http://127.0.0.1:8732/`
 갈무리: `python design2/tools/shot.py` (19장, `docs/screenshots/d2_*.png`) · 점검: `python design2/tools/check.py`
 
 ## 1. 개념

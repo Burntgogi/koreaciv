@@ -9,7 +9,7 @@ build_layers2.py(5b)가 만든 site/data/{wonders,resources,infrastructure}.json
                      livestock_hanwoo,livestock_pig_sido}.csv
   data/raw/layers2/manifest.json (출처 기록), 국가유산 목록 XML (5a 와 같은 파일, 세계유산 구성 유산의 좌표)
 
-다시 돌려도 같은 결과가 나오도록, 5b 가 만든 층 JSON(version phase5b-2)을 처음 볼 때 data/build/layers5b_snapshot/ 에 복사해 두고
+다시 돌려도 같은 결과가 나오도록, 5b 가 만든 층 JSON(version phase5b-2)을 처음 볼 때 data/build/profiles/<판>/layers5b_snapshot/ 에 복사해 두고
 그 뒤로는 이 사본에서 시작한다(build_layers2.py 를 다시 돌리면 사본도 새로 쓴다).
 
 위치 정밀도: point(원자료 좌표 또는 같은 이름 국가유산의 좌표) / county(주소의 시군구, 인구 가중 중심 칸).
@@ -30,11 +30,10 @@ from lib import econ as E
 from lib import popstats
 from lib import profile as PRF
 from lib.address import AddressResolver, nospace
-from lib.common import build, load_json, raw, rnd, save_json, site
+from lib.common import build, load_json, profile_cache, raw, rnd, save_json, site
 from lib.terrain import layer_path
 
 VERSION = "phase5d"
-SNAP = build("layers5b_snapshot")
 EXPORT_HUB_N = 15          # 수출 거점: 수출액 상위 도시 수 (명세 예시 15)
 ROUTES_N = 40              # 교역로: 시도 쌍 상위 구간 수 (명세 예시 40)
 KI_SHARE = 0.03            # 주력 업종: 전국 종사자(공개값 합) 가운데 이 비중 이상인 도시에 아이콘 (명세 예시 3%)
@@ -118,11 +117,11 @@ class LayerEcon(E.Econ):
 
 def snapshot_inputs():
     """5b 층 JSON 을 처음 보면 사본을 남기고, 이미 5d 가 고친 것이면 사본에서 읽는다."""
-    os.makedirs(SNAP, exist_ok=True)
+    os.makedirs(profile_cache("layers5b_snapshot"), exist_ok=True)
     out = {}
     for nm in ("wonders", "resources", "infrastructure"):
         cur = load_json(site(f"{nm}.json"))
-        snap = os.path.join(SNAP, f"{nm}.json")
+        snap = profile_cache("layers5b_snapshot", f"{nm}.json")
         if cur.get("version") == "phase5b-2":
             shutil.copyfile(site(f"{nm}.json"), snap)
             out[nm] = cur

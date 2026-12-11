@@ -1,25 +1,21 @@
 """두 빌드 판(전체판·공개판) 나란히 찍기 → docs/screenshots/10_*.png
 
-전체판 자료는 data/build/site_data_full/ (python pipeline/build_all.py --profile full 이 남긴 사본), 공개판은 site/data.
-판마다 site/ 를 임시 폴더에 복사하고 data/ 만 그 판의 것으로 바꿔 띄운다 (site/ 는 건드리지 않는다). 콘솔 오류도 센다.
+전체판(site-internal/)과 공개판(site/)을 각각 띄운다. 콘솔 오류도 센다.
 실행: python tools/screens_profile.py
 """
 import functools
 import http.server
 import json
 import os
-import shutil
 import sys
-import tempfile
 import threading
 
 from playwright.sync_api import sync_playwright
 
 sys.stdout.reconfigure(encoding="utf-8")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SITE = os.path.join(ROOT, "site")
 SHOT = os.path.join(ROOT, "docs", "screenshots")
-DATA = {"full": os.path.join(ROOT, "data", "build", "site_data_full"), "public": os.path.join(SITE, "data")}
+SITES = {"full": os.path.join(ROOT, "site-internal"), "public": os.path.join(ROOT, "site")}
 
 
 def serve(root):
@@ -83,20 +79,17 @@ def main():
     log = {}
     with sync_playwright() as p:
         br = p.chromium.launch(channel="chrome")
-        for prof, data in DATA.items():
-            tmp = tempfile.mkdtemp(prefix=f"koreaciv-{prof}-")
+        for prof, site in SITES.items():
+            with open(os.path.join(site, "data", "sources.json"), encoding="utf-8") as fh:
+                got = (json.load(fh).get("profile") or {}).get("profile")
+            if got != prof:
+                raise SystemExit(f"{site} 는 {got} 판이다 ({prof} 판을 기대)")
+            srv, base = serve(site)
             try:
-                dst = os.path.join(tmp, "site")
-                shutil.copytree(SITE, dst, ignore=shutil.ignore_patterns("data", "edu"))
-                shutil.copytree(data, os.path.join(dst, "data"), ignore=shutil.ignore_patterns("NOTICE.md"))
-                got = (json.load(open(os.path.join(dst, "data", "sources.json"), encoding="utf-8")).get("profile") or {}).get("profile", "full")
-                if got != prof:
-                    raise SystemExit(f"{data} 는 {got} 판이다 ({prof} 판을 기대)")
-                srv, base = serve(dst)
                 shoot(br, base, prof, log)
-                srv.shutdown()
             finally:
-                shutil.rmtree(tmp, ignore_errors=True)
+                srv.shutdown()
+                srv.server_close()
         br.close()
     print(json.dumps(log, ensure_ascii=False, indent=1))
 

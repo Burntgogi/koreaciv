@@ -8,10 +8,12 @@ import json
 import os
 import re
 
-ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from . import profile
+from .common import ROOT, SITE_ROOT, site
+
 SITE = os.path.join(ROOT, "site")
 FONT_DIR = os.path.join(SITE, "yeojido", "fonts")
-NOTICE = os.path.join(ROOT, "NOTICE.md")
+NOTICE = profile.check_output((SITE_ROOT.parent if profile.PUBLIC else SITE_ROOT) / "NOTICE.md")
 # 사이트에 실리는 글꼴 파일(과 글꼴 윤곽에서 뽑은 그림). 이 확장자는 site/ 아래 어디에 있든 이용허락 기록이 있어야 한다.
 FONT_EXT = (".woff2", ".woff", ".ttf", ".otf")
 # fonts/ 안에서 글꼴 윤곽을 뽑아 만든 그림 (README.md 표: title-hanja.svg, seal.svg, seal-mask.svg)
@@ -257,5 +259,5 @@ def read_notice():
 
 
 def load_sources_json():
-    with open(os.path.join(SITE, "data", "sources.json"), encoding="utf-8") as fh:
+    with open(site("sources.json"), encoding="utf-8") as fh:
         return json.load(fh)

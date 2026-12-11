@@ -7,7 +7,7 @@ site/data/frontier.json 을 새로 만든다.
   data/build/layers/{airport_locations,airport_traffic,ports,port_traffic,generators,park_visitors,
                      geographical_indications,rice,livestock,border_areas,key_industries,research_institutes,
                      foreign_residents,pm25_stations,health,disaster_damage,academies}.csv, roads.geojson
-  data/build/terrain_cache.npz (칸별 피복 비율·출처 — 기후에너지환경부 세분류 토지피복지도 도엽 통계, 도엽이 닿지 않는 칸은 ESA)
+  data/build/profiles/<판>/terrain_cache.npz (칸별 피복 비율·출처 — 기후에너지환경부 세분류 토지피복지도 도엽 통계, 도엽이 닿지 않는 칸은 ESA)
 중간 결과 캐시: data/build/roads_5b.npz (도로 선을 이어 붙이고 겹친 차로를 뺀 결과, roads.geojson 크기·시각이 같으면 다시 쓴다)
 
 위치 정밀도는 5a 와 같다: point(원자료 좌표) / county(주소의 시군구, 인구 가중 중심 칸).
@@ -31,7 +31,7 @@ from lib import profile as PRF
 from lib import cover_sheets as CS
 from lib import terrain as TR
 from lib.address import AddressResolver, nospace
-from lib.common import build, load_json, raw, rnd, save_json, site
+from lib.common import build, load_json, profile_cache, raw, rnd, save_json, site
 from lib.terrain import layer_path
 
 VERSION = "phase5b-2"
@@ -1082,7 +1082,7 @@ def main():
     SEQ_BROWN = ["#f7f1e6", "#e7d3b0", "#d0ae79", "#b2844b", "#875b2b", "#583816"]
 
     # 땅: 칸별 토지피복 비율 (정확한 값, terrain_cache.npz). 두 판 공용: 기후에너지환경부 세분류 토지피복지도 도엽 통계를 칸에 나눈 값 (lib/cover_sheets.py)
-    tz = np.load(build("terrain_cache.npz"))
+    tz = np.load(profile_cache("terrain_cache.npz"))
     if str(tz["profile"]) != PRF.PROFILE:
         raise RuntimeError(f"terrain_cache.npz 가 {tz['profile']} 판 world 빌드 — build_world.py 를 같은 판으로 다시 돌린다")
     skeys = [str(k) for k in tz["share_keys"]]

@@ -5,8 +5,8 @@
 ## 1. 돌리기
 
 ```
-cd site && python -m http.server 8000      →  http://localhost:8000/yeojido/
-python pipeline/build_ridges.py            # 산줄기 다시 계산 (site/data/ridges.json)
+python -m http.server 8000 --bind 127.0.0.1 --directory site  →  http://127.0.0.1:8000/yeojido/
+KOREACIV_PROFILE=public python pipeline/build_ridges.py  # 공개판 산줄기 다시 계산
 python tools/yeojido/build_fonts.py        # 글꼴 다시 줄이기 (UI 글이나 자료 글자가 바뀌면)
 python tools/yeojido/qa.py [--only chromium|firefox|webkit]   # 점검 (결과 tools/yeojido/qa_result.txt)
 python tools/yeojido/screens.py            # docs/screenshots/y_*.png

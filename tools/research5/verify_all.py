@@ -665,7 +665,7 @@ def verify_problem2(world_pub, world_full):
 
 def main():
     world_pub = json.loads((ROOT / "site/data/world.json").read_text(encoding="utf-8"))
-    world_full = json.loads((ROOT / "data/build/site_data_full/world.json").read_text(encoding="utf-8"))
+    world_full = json.loads((ROOT / "site-internal/data/world.json").read_text(encoding="utf-8"))
     p1_res = verify_problem1(world_pub)
     p2_res = verify_problem2(world_pub, world_full)
     OUT_JSON.write_text(json.dumps({"problem1": p1_res, "problem2": p2_res}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

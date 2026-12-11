@@ -6,7 +6,7 @@ build_layers5e.py 다음, build_sources.py 앞에 돌린다. 같은 입력으로
    lenses.json 의 retired_values 에 남긴다(칸 배열은 싣지 않는다). 칸 값 렌즈(밭·침엽수림)는 값이 있는 육지 칸의 시군구 평균,
    인구 렌즈(유소년·평균연령·청년 성비)는 시군구 주민등록 값(data/build/sgg_stats.json)이다.
    건강 지수 = 100 − 10 × (흡연율 z + 비만율 z + 우울감 z − 주관적 건강 양호 z) ÷ 4, z 는 네 값이 모두 있는 시군구끼리 낸다.
-   처음 볼 때 5e 결과를 data/build/lenses_pre6.json 에 남기고, 그 뒤로는 그 사본에서 시작한다.
+   처음 볼 때 5e 결과를 data/build/profiles/<판>/lenses_pre6.json 에 남기고, 그 뒤로는 그 사본에서 시작한다.
 2. 배율 단계 (B3): 층 항목마다 tier(0 전국, 1 중간, 2 가까이)를 붙이고 규칙 문장을 wonders.json 의 zoom 에 넣는다.
 3. 순위 보고서 (A1): 상단 막대 수치 8개의 정의·구성·시도 순위·도시 순위를 nation.json 의 reports 에 넣는다.
 4. 연구대학 (A6): data/build/layers/universities.csv 가 있으면 연구비 상위 20개 대학을 지식 불가사의로 놓는다. 없으면 건너뛴다.
@@ -22,10 +22,10 @@ import sys
 import numpy as np
 
 from lib import profile as PRF
-from lib.common import build, load_json, rnd, save_json, site
+from lib.common import build, load_json, profile_cache, rnd, save_json, site
 
 PHASE = "6"
-SNAP_LENSES = build("lenses_pre6.json")
+SNAP_LENSES = profile_cache("lenses_pre6.json")
 UNIV_CSV = os.environ.get("KOREACIV_UNIV_CSV") or build("layers", "universities.csv")
 UNIV_N = 20
 PER_CAPITA_MIN_POP = 100000

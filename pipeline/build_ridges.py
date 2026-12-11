@@ -27,11 +27,13 @@ from scipy import ndimage
 import shapely
 from shapely.strtree import STRtree
 
+from lib.common import site
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEM_CSV = os.path.join(ROOT, "data", "raw", "terrain", "srtm30plus_korea.csv")
-WORLD = os.path.join(ROOT, "site", "data", "world.json")
+WORLD = site("world.json")
 RAW_RIVERS = os.path.join(ROOT, "data", "build", "layers", "rivers.geojson")
-OUT = os.path.join(ROOT, "site", "data", "ridges.json")
+OUT = site("ridges.json")
 
 VERSION = "ridges-2"
 RULE = "산줄기는 물줄기를 건너지 않는다."

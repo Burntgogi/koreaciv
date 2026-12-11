@@ -6,16 +6,32 @@ build_all.py --profile public 이 환경 변수 KOREACIV_PROFILE 로 각 단계�
 """
 import fnmatch
 import os
+from pathlib import Path
 
 PROFILES = ("full", "public")
 ENV = "KOREACIV_PROFILE"
+SITE_DIRS = {"full": "site-internal", "public": "site"}
+INTERNAL_MARKER = ".koreaciv-internal"
 
 
-def active():
-    p = (os.environ.get(ENV) or "full").strip()
+def active(default="full"):
+    p = (os.environ.get(ENV) or default).strip()
     if p not in PROFILES:
         raise SystemExit(f"알 수 없는 빌드 판 {ENV}={p!r} — {' / '.join(PROFILES)} 가운데 하나")
     return p
+
+
+def site_directory(root, profile):
+    return Path(root).resolve() / SITE_DIRS[profile]
+
+
+def check_output(path):
+    """출력 경로에 있는 링크가 다른 파일이나 폴더를 덮어쓰지 않게 한다."""
+    path = Path(path)
+    if (path.is_symlink() or path.resolve() != path
+            or (path.is_file() and path.stat().st_nlink > 1)):
+        raise SystemExit(f"빌드 출력 경로에 링크가 있습니다: {path}")
+    return path
 
 
 PROFILE = active()

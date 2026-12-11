@@ -1,11 +1,15 @@
 """경로·입출력 공통 함수."""
 import json
 import os
+from pathlib import Path
 
-ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from . import profile
+
+ROOT = str(Path(__file__).resolve().parents[2])
 RAW = os.path.join(ROOT, "data", "raw")
 BUILD = os.path.join(ROOT, "data", "build")
-SITE_DATA = os.path.join(ROOT, "site", "data")
+SITE_ROOT = profile.site_directory(ROOT, profile.PROFILE)
+SITE_DATA = str(profile.check_output(SITE_ROOT / "data"))
 
 for _d in (BUILD, SITE_DATA):
     os.makedirs(_d, exist_ok=True)
@@ -19,8 +23,14 @@ def build(*p):
     return os.path.join(BUILD, *p)
 
 
+def profile_cache(*p):
+    folder = profile.check_output(Path(BUILD, "profiles", profile.PROFILE))
+    folder.mkdir(parents=True, exist_ok=True)
+    return str(profile.check_output(folder.joinpath(*p)))
+
+
 def site(*p):
-    return os.path.join(SITE_DATA, *p)
+    return str(profile.check_output(Path(SITE_DATA).joinpath(*p)))
 
 
 def load_json(path):

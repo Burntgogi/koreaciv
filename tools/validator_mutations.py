@@ -13,7 +13,8 @@ os.chdir(ROOT)
 sys.path.insert(0, os.path.join(ROOT, "pipeline"))
 NEW = runpy.run_path(os.path.join(ROOT, "pipeline", "validate.py"))
 OLD = runpy.run_path(sys.argv[1]) if len(sys.argv) > 1 else None
-D = {n: json.load(open(os.path.join(ROOT, "site", "data", n + ".json"), encoding="utf-8")) for n in
+SITE_DATA = NEW["SITE_DATA"]
+D = {n: json.load(open(os.path.join(SITE_DATA, n + ".json"), encoding="utf-8")) for n in
      ("world", "cities", "states", "nation", "lenses", "sources", "wonders", "resources", "infrastructure")}
 PROFILE = (D["sources"].get("profile") or {}).get("profile", "full")
 FULL, PUB = {"full"}, {"public"}
@@ -32,7 +33,8 @@ def to_values(lenses, world):
     return L
 
 def run(mod, fn, prefix, data, old=False):
-    files = {os.path.normcase(os.path.join(ROOT, "site", "data", n + ".json")): data[n] for n in data}
+    data_dir = mod.get("SITE_DATA", SITE_DATA)
+    files = {os.path.normcase(os.path.join(data_dir, n + ".json")): data[n] for n in data}
     G = mod[fn].__globals__  # run_path 가 돌려준 사전은 사본이라 함수의 실제 전역에 바꿔 끼운다
     orig = G["load_json"]
     def lj(p):

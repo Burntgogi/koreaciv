@@ -2,6 +2,7 @@
 # 수집기(pipeline/collect_*.py)로 다시 받을 수 있다.
 /data/raw/
 /data/build/
+/site-internal/
 
 # 시안과 작업용 파일
 /design2/

@@ -80,11 +80,11 @@ Python만 있으면 됩니다. 사이트에는 빌드 단계와 외부 라이브
 
 ```bash
 git clone https://github.com/Burntgogi/koreaciv.git
-cd koreaciv/site
-python -m http.server 8000
+cd koreaciv
+python -m http.server 8000 --bind 127.0.0.1 --directory site
 ```
 
-브라우저에서 `http://localhost:8000/`을 엽니다. 신여지도는 `/yeojido/`, 출처는 `/sources/`, 교육의 활용은 `/edu/`입니다. Windows에서는 저장소 폴더의 `serve.cmd`를 실행해도 됩니다.
+브라우저에서 `http://127.0.0.1:8000/`을 엽니다. 신여지도는 `/yeojido/`, 출처는 `/sources/`, 교육의 활용은 `/edu/`입니다. Windows에서는 저장소 폴더의 `serve.cmd`를 실행해도 됩니다. 전체판을 빌드한 뒤 같은 명령에 `--directory site-internal`을 지정하면 이 컴퓨터에서 전체판을 열 수 있습니다.
 
 ## 데이터 다시 만들기
 
@@ -95,13 +95,16 @@ python pipeline/build_all.py --profile public   # 이 저장소와 GitHub Pages�
 python pipeline/build_all.py --profile full     # 내부 열람용 전체판
 ```
 
-빌드는 다른 판을 덮어씁니다. 공개판은 이용조건 때문에 아파트 실거래가(매매·전세 렌즈), 가행 광산, 한우 사육 마릿수를 뺍니다. 빼는 자료와 까닭은 `pipeline/lib/profile.py`에 있고, 출처 페이지와 두 판의 연감에도 나옵니다. 빌드의 마지막 단계인 `pipeline/validate.py`가 숫자와 규칙을 검사합니다.
+공개판은 `site/`에, 기본 전체판은 Git에서 제외하는 `site-internal/`에 만듭니다. 개별 빌드 단계는 `KOREACIV_PROFILE` 환경 변수로 판을 선택합니다. `--skip-world`를 처음 사용하기 전에 원하는 판을 전체 빌드해 `data/build/profiles/`에 중간 산출물을 만듭니다.
+
+공개판은 이용조건 때문에 아파트 실거래가(매매·전세 렌즈), 가행 광산, 한우 사육 마릿수를 뺍니다. 빼는 자료와 까닭은 `pipeline/lib/profile.py`에 있고, 출처 페이지와 두 판의 연감에도 나옵니다. `pipeline/validate.py`가 숫자와 규칙을 검사합니다. Pages는 업로드 전에 `python pipeline/verify_public.py site`로 공개판 기록과 내부용 산출물 유무를 확인합니다.
 
 ## 구조
 
 | 경로 | 내용 |
 | --- | --- |
-| `site/` | 두 판과 출처·교육 페이지. `site/data/*.json`을 읽기만 합니다 |
+| `site/` | 공개판 지도, 출처·교육 페이지, 데이터 |
+| `site-internal/` | 로컬 빌드로 만드는 내부 열람용 전체판 |
 | `site/yeojido/` | 신여지도 판. 같은 데이터를 읽는 별도 화면입니다 |
 | `pipeline/` | 수집기, 빌드, 검증 |
 | `tools/` | 실제 입력으로 하는 조작 검사, 검증기 변이 시험, 스크린샷 |
