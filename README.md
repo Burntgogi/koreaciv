@@ -19,7 +19,7 @@
   <a href="#지도에-담긴-것"><img src="assets/badges/lenses.svg" alt="렌즈 수"></a>
   <a href="https://burntgogi.github.io/koreaciv/sources/"><img src="assets/badges/sources.svg" alt="출처 수"></a>
   <a href="#내-컴퓨터에서-열기"><img src="assets/badges/stack.svg" alt="빌드 단계: 없음 · 정적 HTML"></a>
-  <a href="LICENSE"><img src="assets/badges/license.svg" alt="license: SE-PL-P-1.1"></a>
+  <a href="LICENSE"><img src="assets/badges/license.svg" alt="license: SE-PL-P-1.2"></a>
 </p>
 
 <p align="center">
@@ -126,7 +126,7 @@ python pipeline/build_all.py --profile full     # 내부 열람용 전체판
 
 ## 이용조건
 
-우리가 만든 코드, 화면 디자인, 문서, 수업안은 [SE-PL-P-1.1](LICENSE)을 따릅니다.
+우리가 만든 코드, 화면 디자인, 문서, 수업안은 [SE-PL-P-1.2](LICENSE)을 따릅니다.
 
 데이터의 이용조건은 출처마다 다릅니다. [NOTICE.md](NOTICE.md)와 [출처 페이지](https://burntgogi.github.io/koreaciv/sources/)를 확인하세요. 표고 자료 SRTM30+는 교육·연구·비영리 목적에만 쓸 수 있고 제공자의 고지문을 함께 실어야 합니다. OpenStreetMap에서 만든 호수 자료는 ODbL 1.0입니다. 이 저장소는 개인·비상업 목적으로 공개했으며, 상업적으로 쓰려면 출처별 조건을 직접 확인해야 합니다.
 

@@ -186,7 +186,7 @@ def render_notice(SJ):
            "> 사이트의 출처 페이지(`site/sources/`)가 같은 기록을 더 자세히 보인다.", ""]
     out += ["## 요약", ""] + [f"- {t}" for t in sm.get("text") or []] + [""]
     out += render_profile(SJ.get("profile"))
-    out += ["## 코드", "", "- 이 저장소의 코드: SE-PL-P-1.1 (`LICENSE`). 이 이용허락은 우리가 만든 코드·디자인·문서에만 미친다. 아래 자료·글꼴에는 각자의 조건이 따로 있다.", ""]
+    out += ["## 코드", "", "- 이 저장소의 코드: SE-PL-P-1.2 (`LICENSE`). 이 이용허락은 우리가 만든 코드·디자인·문서에만 미친다. 아래 자료·글꼴에는 각자의 조건이 따로 있다.", ""]
     for s in S:
         rn = s.get("required_notice")
         if rn:

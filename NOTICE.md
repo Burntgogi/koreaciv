@@ -39,7 +39,7 @@
 
 ## 코드
 
-- 이 저장소의 코드: SE-PL-P-1.1 (`LICENSE`). 이 이용허락은 우리가 만든 코드·디자인·문서에만 미친다. 아래 자료·글꼴에는 각자의 조건이 따로 있다.
+- 이 저장소의 코드: SE-PL-P-1.2 (`LICENSE`). 이 이용허락은 우리가 만든 코드·디자인·문서에만 미친다. 아래 자료·글꼴에는 각자의 조건이 따로 있다.
 
 ## 표고 자료 고지 — SRTM30+ 표고·수심 (30 arc-sec, 약 0.9 km) (`terrain_srtm30plus`)
 
@@ -61,7 +61,7 @@ IN NO EVENT SHALL THE UNIVERSITY OF CALIFORNIA BE LIABLE TO ANY PARTY FOR DIRECT
 THE global bathymetry PROVIDED HEREIN IS ON AN "AS IS" BASIS, AND THE UNIVERSITY OF CALIFORNIA HAS NO OBLIGATION TO PROVIDE MAINTENANCE, SUPPORT, UPDATES, ENHANCEMENTS, OR MODIFICATIONS.  THE UNIVERSITY OF CALIFORNIA MAKES NO REPRESENTATIONS AND EXTENDS NO WARRANTIES OF ANY KIND, EITHER IMPLIED OR EXPRESS, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE, OR THAT THE USE OF THE global bathymetry WILL NOT INFRINGE ANY PATENT, TRADEMARK OR OTHER RIGHTS.
 ```
 
-상업 이용 조건 (코드의 SE-PL-P-1.1 이용허락과 별개): SRTM30+ 에서 낸 표고·수심·기복·먼바다/연안 구분(world.json 의 elev·elev_sd·relief·water, ridges.json 의 산줄기)은 교육·연구·비영리 목적으로만 복제·배포할 수 있다. 상업 제품에 넣거나 상업 목적으로 쓰려면 UC San Diego 기술이전실(invent@ucsd.edu)과 먼저 협의해야 한다. 저장소 코드의 SE-PL-P-1.1 이용허락은 이 자료에 미치지 않는다.
+상업 이용 조건 (코드의 SE-PL-P-1.2 이용허락과 별개): SRTM30+ 에서 낸 표고·수심·기복·먼바다/연안 구분(world.json 의 elev·elev_sd·relief·water, ridges.json 의 산줄기)은 교육·연구·비영리 목적으로만 복제·배포할 수 있다. 상업 제품에 넣거나 상업 목적으로 쓰려면 UC San Diego 기술이전실(invent@ucsd.edu)과 먼저 협의해야 한다. 저장소 코드의 SE-PL-P-1.2 이용허락은 이 자료에 미치지 않는다.
 
 ## OpenStreetMap 파생 자료 (ODbL) — `osm-water`
 
@@ -202,7 +202,7 @@ ESA WorldCover Consortium — ESA WorldCover 타일 6장 (CC BY 4.0)
 
 ## 그 밖의 표기
 
-- **koreaciv · 신여지도 — 이 저장소가 만든 것 (코드, 화면 디자인, 문서, 수업안)** — 제작자. 저장소 전체의 코드·디자인·문서·수업안 (자료·글꼴 제외). 이용허락: SE-PL-P-1.1 — 저장소의 LICENSE. 이 이용허락은 우리가 만든 것에만 적용된다. 위 자료와 글꼴에는 각자의 조건이 따로 있다.
+- **koreaciv · 신여지도 — 이 저장소가 만든 것 (코드, 화면 디자인, 문서, 수업안)** — 제작자. 저장소 전체의 코드·디자인·문서·수업안 (자료·글꼴 제외). 이용허락: SE-PL-P-1.2 — 저장소의 LICENSE. 이 이용허락은 우리가 만든 것에만 적용된다. 위 자료와 글꼴에는 각자의 조건이 따로 있다.
 - **usaciv — the United States as a strategy game** — karpathy.ai <https://karpathy.ai/usaciv/>. 착안: 실제 나라를 공공 통계로 턴제 전략 게임 지도처럼 그린다는 생각. 이용허락: 해당 없음 — 착안만 했다 (Andrej Karpathy). 자료 출처가 아니며, 원작의 코드·그림·자료를 가져오지 않았다. 원작에 관한 권리와 이용조건은 원작자의 것이며, 2026-11 현재 원작 사이트에서 공개된 이용허락 문서는 찾지 못했다 (README.md).
 - **Python 라이브러리 (수집·빌드·검사·갈무리 도구)** — 각 라이브러리 프로젝트. pipeline/·tools/ 의 import (import 이름 그대로). 이용허락: 미확인 — 사이트에 실리지 않는 도구다. 저장소에 이용허락 파일이 없어 유형을 적지 않았다 — 각 패키지의 배포 정보를 본다. (bs4, fontTools, matplotlib, numpy, openpyxl, osmium, PIL, playwright, pymupdf, pyogrio, pyproj, rasterio, requests, scipy, shapefile, shapely, truststore, xlrd)
 
