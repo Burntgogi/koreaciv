@@ -25,5 +25,5 @@ badge("map", "지도", f"육각 칸 {land:,} · 도시 {len(cities)}", "#3b6e8f"
 badge("lenses", "렌즈", f"{len(lenses['lenses'])}종", "#6b5b95")
 badge("sources", "출처", f"{len(src['sources'])}건", "#7a6a3a")
 badge("stack", "빌드 단계", "없음 · 정적 HTML", "#3a8566")
-badge("license", "license", "Apache-2.0", "#3a8566")
+badge("license", "license", "SE-PL-P-1.1", "#3a8566")
 print("land", land, "cities", len(cities), "lenses", len(lenses["lenses"]), "sources", len(src["sources"]), "profile", src.get("profile"))

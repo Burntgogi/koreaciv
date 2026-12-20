@@ -127,7 +127,7 @@ export class Almanac {
       clear(host);
       host.append(h('p.jump', h('a', { href: '../sources/' }, '출처와 이용조건 쪽 — 두 판 공용')));
       host.append(h('p.jump', h('a', { href: '../edu/' }, '교육의 활용 쪽 — 수업안과 교사용 안내 · 두 판 공용')));
-      host.append(h('p.dim', '우리가 만든 코드·화면 디자인·문서·수업안은 Apache License 2.0 (저장소의 LICENSE). 자료와 글꼴에는 출처마다 각자의 조건이 있다. 착안한 원작 karpathy.ai/usaciv 는 공개된 이용허락 문서를 찾지 못했고, 원작의 코드·그림·자료는 가져오지 않았다.'));
+      host.append(h('p.dim', '우리가 만든 코드·화면 디자인·문서·수업안은 SE-PL-P-1.1 (저장소의 LICENSE). 자료와 글꼴에는 출처마다 각자의 조건이 있다. 착안한 원작 karpathy.ai/usaciv 는 공개된 이용허락 문서를 찾지 못했고, 원작의 코드·그림·자료는 가져오지 않았다.'));
       if (S && S.profile) host.append(profileNote(S.profile));
       if (!S) { host.append(h('p.warn', { role: 'alert' }, h('b', '불러오지 못함'), '출처 목록(data/sources.json)을 불러오지 못했습니다. 지도와 다른 갈피는 그대로 쓸 수 있습니다. 새로 고친 뒤 다시 열어 보십시오.')); return; }
       for (const r of S.restrictions) host.append(h('p.warn', { role: 'note' }, h('b', `이용조건 경고: ${r.title}`), r.text));

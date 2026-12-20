@@ -363,9 +363,9 @@ def srtm_notice():
                      "뒤따르는 세 문단을 모든 사본에 싣는다. 원문을 고치지 않고 옮겼다 (줄바꿈은 원문의 <br> 그대로).")}
 
 
-SRTM_COMMERCIAL = ("상업 이용 조건 (코드의 Apache 2.0 이용허락과 별개): SRTM30+ 에서 낸 표고·수심·기복·먼바다/연안 구분(world.json 의 elev·elev_sd·relief·water, "
+SRTM_COMMERCIAL = ("상업 이용 조건 (코드의 SE-PL-P-1.1 이용허락과 별개): SRTM30+ 에서 낸 표고·수심·기복·먼바다/연안 구분(world.json 의 elev·elev_sd·relief·water, "
                    "ridges.json 의 산줄기)은 교육·연구·비영리 목적으로만 복제·배포할 수 있다. 상업 제품에 넣거나 상업 목적으로 쓰려면 UC San Diego 기술이전실"
-                   "(invent@ucsd.edu)과 먼저 협의해야 한다. 저장소 코드의 Apache 2.0 이용허락은 이 자료에 미치지 않는다.")
+                   "(invent@ucsd.edu)과 먼저 협의해야 한다. 저장소 코드의 SE-PL-P-1.1 이용허락은 이 자료에 미치지 않는다.")
 ODBL_STATEMENT = ("이 사이트의 호수·저수지 수면(world.json 의 lakes·lake_labels·lake_meta 와 water = 3 '호수' 칸)은 OpenStreetMap 자료에서 만든 파생 데이터베이스다. "
                   "© OpenStreetMap 기여자. Open Database License(ODbL) 1.0 으로 이용할 수 있다: https://opendatacommons.org/licenses/odbl/1-0/ · "
                   "https://www.openstreetmap.org/copyright. 파생 자료 전체는 이 저장소의 site/data/world.json 에 그대로 있고(위 필드), 만든 방법은 "
@@ -756,7 +756,7 @@ def third_party_modules():
 def other_credits():
     return [
         {"key": "project-own-work", "kind": "project", "title": "koreaciv · 신여지도 — 이 저장소가 만든 것 (코드, 화면 디자인, 문서, 수업안)", "publisher": "제작자",
-         "url": None, "license": "Apache License 2.0", "license_short": "Apache-2.0",
+         "url": None, "license": "SE-PL-P-1.1", "license_short": "SE-PL-P-1.1",
          "license_note": "저장소의 LICENSE. 이 이용허락은 우리가 만든 것에만 적용된다. 위 자료와 글꼴에는 각자의 조건이 따로 있다.",
          "used_in": "저장소 전체의 코드·디자인·문서·수업안 (자료·글꼴 제외)", "basis": "LICENSE · README.md"},
         {"key": "inspiration-usaciv", "kind": "inspiration", "title": "usaciv — the United States as a strategy game", "publisher": "karpathy.ai",
